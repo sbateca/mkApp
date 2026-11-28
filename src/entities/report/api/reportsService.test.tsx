@@ -155,21 +155,15 @@ describe("reportsService", () => {
     expect(apiClient.patch).toHaveBeenCalledWith(expectedURL);
   });
 
-  it("should download an attached report", async () => {
-    const attachedReport = {
-      id: "1",
-      content: "JVBERi0xLjQ=",
-      createdAt: "2026-05-21",
-      createdBy: "Sergio",
-    };
-    const mockApiClientGet = apiClient.get as jest.Mock;
-    mockApiClientGet.mockResolvedValueOnce({data: attachedReport});
-    const expectedURL = "http://mockurl.com/api/attachedReport/1";
+  it("downloads a PDF from the report endpoint", async () => {
+    const pdf = new Blob(["%PDF-1.4"], {type: "application/pdf"});
+    jest.mocked(apiClient.get).mockResolvedValueOnce({data: pdf});
 
-    const report = await downloadReportService("1");
-
-    expect(report).toEqual(attachedReport);
-    expect(apiClient.get).toHaveBeenCalledWith(expectedURL);
+    await expect(downloadReportService("1")).resolves.toBe(pdf);
+    expect(apiClient.get).toHaveBeenCalledWith(
+      "http://mockurl.com/api/reports/1/download",
+      {responseType: "blob"},
+    );
   });
 
   it("should throw an error when an error occurs in get method", async () => {

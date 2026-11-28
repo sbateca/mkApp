@@ -16,13 +16,13 @@ export const useDownloadReport = () => {
 
   const handleDownloadReport = async (reportId: string) => {
     try {
-      const attachedReport = await downloadReport(reportId);
+      const pdf = await downloadReport(reportId);
 
-      if (!attachedReport?.content) {
+      if (!pdf?.size) {
         throw new Error(REPORT_CONTENT_NOT_FOUND);
       }
 
-      downloadBase64Pdf(attachedReport.content, `${reportId}.pdf`);
+      downloadPdf(pdf, `reporte-${reportId}.pdf`);
 
       showSnackBarMessage(
         REPORT_SUCCESSFULLY_DOWNLOAD_START_TEXT,
@@ -33,18 +33,7 @@ export const useDownloadReport = () => {
     }
   };
 
-  const downloadBase64Pdf = (base64: string, fileName: string): void => {
-    const byteCharacters = atob(base64);
-    const byteNumbers = Array.from(byteCharacters, (char) =>
-      char.charCodeAt(0),
-    );
-
-    const byteArray = new Uint8Array(byteNumbers);
-
-    const blob = new Blob([byteArray], {
-      type: "application/pdf",
-    });
-
+  const downloadPdf = (blob: Blob, fileName: string): void => {
     // eslint-disable-next-line n/no-unsupported-features/node-builtins
     const blobUrl = URL.createObjectURL(blob);
 

@@ -14,6 +14,7 @@ import {
   FactCheck,
   Inventory2,
   Assessment,
+  Verified,
 } from "@mui/icons-material";
 import {IconNames, SharedMenuItemIcons} from "./enums";
 
@@ -54,6 +55,8 @@ export const getMenuIcon = (icon?: SharedMenuItemIcons) => {
       return <FactCheck />;
     case SharedMenuItemIcons.SAMPLES:
       return <Inventory2 />;
+    case SharedMenuItemIcons.VERIFY_REPORTS:
+      return <Verified />;
     case SharedMenuItemIcons.REPORTS:
       return <Assessment />;
     default:

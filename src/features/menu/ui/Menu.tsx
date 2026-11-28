@@ -81,9 +81,10 @@ export const Menu = ({menuItems}: MenuProps): React.ReactElement => {
             item={item.label}
             icon={item.icon}
             open={menuOpen}
-            selected={isSelectedMenuItem(item.actionPath)}
+            selected={!item.href && isSelectedMenuItem(item.actionPath)}
+            href={item.href}
             onClick={() => {
-              navigate(item.actionPath);
+              if (!item.href) navigate(item.actionPath);
               if (!isDesktop) closeMenu();
             }}
           />

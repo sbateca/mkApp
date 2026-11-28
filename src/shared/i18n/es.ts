@@ -27,6 +27,7 @@ export const es: Record<string, string> = {
   "Test types": "Tipos de ensayo",
   Samples: "Muestras",
   Reports: "Informes",
+  "Verify report": "Verificar informe",
   Id: "ID",
   Name: "Nombre",
   Email: "Correo electrónico",

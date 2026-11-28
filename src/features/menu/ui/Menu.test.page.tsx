@@ -18,6 +18,12 @@ export const mockMenuItems: MenuProps = {
       actionPath: "/samples",
       icon: SharedMenuItemIcons.SAMPLES,
     },
+    {
+      label: SharedMenuItems.VERIFY_REPORTS,
+      actionPath: "/verify/reports",
+      href: "http://example.com/api/verify/reports",
+      icon: SharedMenuItemIcons.VERIFY_REPORTS,
+    },
   ],
 };
 

@@ -4,7 +4,6 @@ import {Report, ReportCollectionActions, ReportRequest} from "../model/Report";
 import {apiClient} from "../../../shared/api/apliClient";
 import {BaseRoutes} from "../../../utils/constants/baseRoutes";
 import {ReportStatus} from "../../../utils/enums";
-import {AttachedReport} from "../model/AttachedReport";
 
 export const getReportsService = async (): Promise<Report[]> => {
   const response = await apiClient.get<Report[]>(
@@ -79,9 +78,10 @@ export const approveReportService = async (
 
 export const downloadReportService = async (
   reportId: string,
-): Promise<AttachedReport> => {
-  const response = await apiClient.get<AttachedReport>(
-    `${EnvManager.BACKEND_URL}${BaseRoutes.ATTACHED_REPORT}/${reportId}`,
+): Promise<Blob> => {
+  const response = await apiClient.get<Blob>(
+    `${EnvManager.BACKEND_URL}${BaseRoutes.REPORTS}/${reportId}/download`,
+    {responseType: "blob"},
   );
   return response.data;
 };

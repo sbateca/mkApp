@@ -1,5 +1,5 @@
 import {SharedMenuItemIcons, SharedMenuItems} from "../../enums";
-import {BaseRoutes} from "../baseRoutes";
+import {ApiRoutes, BaseRoutes} from "../baseRoutes";
 
 export const COMPANY_NAME = "Microlab Workspace";
 export const MENU_ITEMS = [
@@ -42,6 +42,12 @@ export const MENU_ITEMS = [
     label: SharedMenuItems.REPORTS,
     actionPath: BaseRoutes.REPORTS,
     icon: SharedMenuItemIcons.REPORTS,
+  },
+  {
+    label: SharedMenuItems.VERIFY_REPORTS,
+    actionPath: ApiRoutes.VERIFY_REPORTS,
+    href: ApiRoutes.VERIFY_REPORTS,
+    icon: SharedMenuItemIcons.VERIFY_REPORTS,
   },
 ] as const;
 export const USER_MENU_LOGOUT = "Logout";

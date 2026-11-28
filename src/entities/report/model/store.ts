@@ -15,7 +15,6 @@ import {
   getReportsService,
 } from "..";
 import {ReportStore} from "./types";
-import {AttachedReport} from "./AttachedReport";
 
 export const useReportStore = create<ReportStore>((set) => ({
   reports: null,
@@ -116,7 +115,7 @@ export const useReportStore = create<ReportStore>((set) => ({
     return null;
   },
 
-  downloadReport: async (reportId: string): Promise<AttachedReport | null> => {
+  downloadReport: async (reportId: string): Promise<Blob | null> => {
     try {
       set({error: null});
       if (reportId) {
