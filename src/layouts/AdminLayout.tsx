@@ -3,6 +3,7 @@ import React, {useEffect} from "react";
 import {Box, useMediaQuery} from "@mui/material";
 import {Outlet} from "react-router-dom";
 
+import EnvManager from "../config/EnvManager";
 import {Header} from "../widgets/Header";
 import {COMPANY_NAME, MENU_ITEMS} from "../utils/constants";
 import {
@@ -26,13 +27,20 @@ export const AdminLayout = (): React.ReactElement => {
     else closeMenu();
   }, [isDesktop, openMenu, closeMenu]);
 
+  const apiBaseUrl = (EnvManager.BACKEND_URL ?? "").replace(/\/+$/, "");
+  const menuItems = MENU_ITEMS.filter(
+    (item) => "href" in item || can(item.actionPath),
+  ).map((item) =>
+    "href" in item ? {...item, href: apiBaseUrl + item.href} : item,
+  );
+
   return (
     <Box sx={mainTemplateStyle}>
       <Box component="header">
         <Header companyName={COMPANY_NAME} />
       </Box>
 
-      <Menu menuItems={MENU_ITEMS.filter(({actionPath}) => can(actionPath))} />
+      <Menu menuItems={menuItems} />
 
       <StyledMainContent>
         <Box sx={ContentStyle} data-testid="contentContainer">

@@ -7,6 +7,7 @@ type MenuItemButtonProps = {
   icon?: SharedMenuItemIcons;
   open: boolean;
   selected: boolean;
+  href?: string;
   onClick?: () => void;
 };
 
@@ -15,6 +16,7 @@ export const MenuItemButton = ({
   icon,
   open,
   selected,
+  href,
   onClick,
 }: MenuItemButtonProps) => {
   return (
@@ -23,6 +25,7 @@ export const MenuItemButton = ({
       icon={getMenuIcon(icon)}
       open={open}
       selected={selected}
+      href={href}
       onClick={onClick}
     />
   );

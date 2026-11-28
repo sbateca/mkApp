@@ -56,12 +56,9 @@ describe("useDownloadReport", () => {
       editReport: jest.fn(),
       deleteReport: jest.fn(),
       approveReport: jest.fn(),
-      downloadReport: jest.fn().mockResolvedValue({
-        id: "attached-report-id",
-        content: btoa("pdf content"),
-        createdAt: "2026-05-21",
-        createdBy: "Sergio",
-      }),
+      downloadReport: jest
+        .fn()
+        .mockResolvedValue(new Blob(["%PDF-1.4"], {type: "application/pdf"})),
     };
 
     mockSnackBarStoreState = {

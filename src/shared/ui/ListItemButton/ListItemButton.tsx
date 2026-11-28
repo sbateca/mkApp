@@ -15,6 +15,7 @@ type Props = {
   icon?: React.ReactNode;
   open?: boolean;
   selected?: boolean;
+  href?: string;
   onClick?: () => void;
 };
 
@@ -23,6 +24,7 @@ export const ListItemButton = ({
   icon,
   open = true,
   selected = false,
+  href,
   onClick,
 }: Props): React.ReactElement => {
   const {t} = useInterfaceTranslation();
@@ -30,6 +32,14 @@ export const ListItemButton = ({
     <ListItem disablePadding sx={{display: "block"}}>
       <Tooltip title={t(label)} placement="right">
         <MuiListItemButton
+          {...(href
+            ? {
+                component: "a",
+                href,
+                target: "_blank",
+                rel: "noopener noreferrer",
+              }
+            : {})}
           aria-label={t(label)}
           selected={selected}
           onClick={onClick}

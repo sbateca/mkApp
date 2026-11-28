@@ -8,6 +8,7 @@ export enum SharedMenuItems {
   TEST_TYPES = "Test types",
   SAMPLES = "Samples",
   REPORTS = "Reports",
+  VERIFY_REPORTS = "Verify report",
 }
 
 export enum SharedMenuItemIcons {
@@ -19,6 +20,7 @@ export enum SharedMenuItemIcons {
   TEST_TYPES = "testTypes",
   SAMPLES = "samples",
   REPORTS = "reports",
+  VERIFY_REPORTS = "verifyReports",
 }
 // Button
 export enum SharedButtonColors {

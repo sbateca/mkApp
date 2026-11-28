@@ -1,5 +1,4 @@
 import {ReportStatus} from "../../../utils/enums";
-import {AttachedReport} from "./AttachedReport";
 import {Report, ReportRequest} from "./Report";
 
 export type ReportStore = {
@@ -18,5 +17,5 @@ export type ReportStore = {
   ) => Promise<Report | null>;
   deleteReport: (reportId?: string) => Promise<Report | null>;
   approveReport: (reportId: string) => Promise<ReportStatus | null>;
-  downloadReport: (reportId: string) => Promise<AttachedReport | null>;
+  downloadReport: (reportId: string) => Promise<Blob | null>;
 };

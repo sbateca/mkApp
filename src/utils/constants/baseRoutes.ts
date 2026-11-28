@@ -16,6 +16,7 @@ export enum BaseRoutes {
 }
 
 export enum ApiRoutes {
+  VERIFY_REPORTS = "/verify/reports",
   ANALYSIS_METHODS = "/analysis-methods",
   CRITERIAS = "/criteria",
   SAMPLE_TYPES = "/sample-types",

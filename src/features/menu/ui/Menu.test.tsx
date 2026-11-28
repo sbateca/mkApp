@@ -1,4 +1,4 @@
-import {fireEvent} from "@testing-library/react";
+import {fireEvent, screen} from "@testing-library/react";
 import {renderMenu, updateUseMenu} from "./Menu.test.page";
 
 describe("Menu component", () => {
@@ -12,6 +12,18 @@ describe("Menu component", () => {
 
     expect(reportsItem).toBeVisible();
     expect(samplesItem).toBeVisible();
+  });
+
+  it("opens report verification through a public link", () => {
+    updateUseMenu(true);
+    renderMenu();
+
+    const link = screen.getByRole("link", {name: "Verify report"});
+    expect(link).toHaveAttribute(
+      "href",
+      "http://example.com/api/verify/reports",
+    );
+    expect(link).toHaveAttribute("target", "_blank");
   });
 
   it("should not show the menu items when it is closed", () => {
