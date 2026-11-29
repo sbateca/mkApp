@@ -54,6 +54,12 @@ Once you have started the application, you can log in using the following creden
 Username: admin
 ```
 
+## Cloudflare Turnstile on sign-in
+
+Create a Turnstile widget for the frontend hostname. Set `VITE_TURNSTILE_SITE_KEY` in the frontend build environment and rebuild the app. In the API environment, set `TURNSTILE_REQUIRED=true`, `TURNSTILE_SECRET_KEY` to the widget's secret, and `TURNSTILE_HOSTNAME` to the frontend hostname without the protocol or port. Restart the API after setting these values. Keep the secret in the API environment.
+
+For local development, leaving the site key and API secret empty with `TURNSTILE_REQUIRED=false` keeps verification disabled.
+
 ## Running the tests ⚙️
 
 To run the tests, use the following command:

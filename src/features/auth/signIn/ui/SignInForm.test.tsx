@@ -4,6 +4,30 @@ import {SignInForm} from "./SignInForm";
 import {LoginRequest} from "../../../../entities/auth";
 import {SnackBarSeverity} from "../../../../utils/enums";
 
+let mockSiteKey: string | undefined;
+
+jest.mock("../../../../config/EnvManager", () => ({
+  __esModule: true,
+  default: {
+    get TURNSTILE_SITE_KEY() {
+      return mockSiteKey;
+    },
+  },
+}));
+
+jest.mock("./TurnstileWidget", () => ({
+  TurnstileWidget: ({onToken}: {onToken: (token: string) => void}) => (
+    <>
+      <button type="button" onClick={() => onToken("example-token")}>
+        Verify
+      </button>
+      <button type="button" onClick={() => onToken("")}>
+        Expire token
+      </button>
+    </>
+  ),
+}));
+
 const mockHandleSignIn = jest.fn();
 const mockShowSnackBarMessage = jest.fn();
 
@@ -43,6 +67,7 @@ const renderSignInForm = () => {
 describe("Sign In form", () => {
   beforeEach(() => {
     jest.clearAllMocks();
+    mockSiteKey = undefined;
 
     mockUseSignInState = {
       handleSignIn: mockHandleSignIn,
@@ -69,6 +94,33 @@ describe("Sign In form", () => {
     });
 
     expect(mockShowSnackBarMessage).not.toHaveBeenCalled();
+  });
+
+  it("requires a fresh Turnstile token and sends it with the credentials", async () => {
+    mockSiteKey = "test-site-key";
+    const {usernameInput, passwordInput, submitButton} = renderSignInForm();
+
+    fireEvent.change(usernameInput, {
+      target: {value: mockSignInRequest.username},
+    });
+    fireEvent.change(passwordInput, {
+      target: {value: mockSignInRequest.password},
+    });
+    expect(submitButton).toBeDisabled();
+
+    fireEvent.click(screen.getByRole("button", {name: "Verify"}));
+    expect(submitButton).toBeEnabled();
+    fireEvent.click(screen.getByRole("button", {name: "Expire token"}));
+    expect(submitButton).toBeDisabled();
+
+    fireEvent.click(screen.getByRole("button", {name: "Verify"}));
+    fireEvent.click(submitButton);
+
+    await waitFor(() => expect(submitButton).toBeDisabled());
+    expect(mockHandleSignIn).toHaveBeenCalledWith({
+      ...mockSignInRequest,
+      turnstileToken: "example-token",
+    });
   });
 
   it("should show error message when credentials are invalid", async () => {

@@ -1,3 +1,5 @@
+import EnvManager from "../../../../config/EnvManager";
+import {TurnstileWidget} from "./TurnstileWidget";
 import {useInterfaceTranslation} from "../../../../shared/i18n/useInterfaceTranslation";
 import LoginOutlined from "@mui/icons-material/LoginOutlined";
 import {Box, Button, FormControl, TextField} from "@mui/material";
@@ -11,7 +13,7 @@ import {
   LOGIN_FORM_USERNAME_LABEL_TEXT,
 } from "../../../../utils/constants";
 import {useForm} from "../../../../utils/hooks";
-import {useEffect, useMemo} from "react";
+import {useEffect, useMemo, useRef, useState} from "react";
 import {
   SharedButtonColors,
   SharedButtonVariants,
@@ -25,6 +27,10 @@ import {selectShowSnackBarMessage, useSnackBarStore} from "../../../snackbar";
 
 export const SignInForm = () => {
   const {t} = useInterfaceTranslation();
+  const siteKey = EnvManager.TURNSTILE_SITE_KEY;
+  const [token, setToken] = useState("");
+  const [widgetInstance, setWidgetInstance] = useState(0);
+  const submitting = useRef(false);
   const formValidations = useMemo(
     () => ({
       username: [isEmpty, exceedsLength(API_FIELD_LIMITS.credential)],
@@ -58,13 +64,31 @@ export const SignInForm = () => {
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (isNotValidForm || isLoading) return;
+    if (
+      isNotValidForm ||
+      isLoading ||
+      submitting.current ||
+      (siteKey && !token)
+    )
+      return;
+    submitting.current = true;
     const signInRequest = formToSignInRequest(form);
-    await handleSignIn(signInRequest);
+    try {
+      await handleSignIn({
+        ...signInRequest,
+        ...(siteKey && {turnstileToken: token}),
+      });
+    } finally {
+      submitting.current = false;
+      if (siteKey) {
+        setToken("");
+        setWidgetInstance((previous) => previous + 1);
+      }
+    }
   };
 
   const getIsNotValidForm = () => {
-    return isNotValidForm || isLoading;
+    return isNotValidForm || isLoading || Boolean(siteKey && !token);
   };
 
   return (
@@ -107,6 +131,13 @@ export const SignInForm = () => {
           size="small"
         />
       </FormControl>
+      {siteKey && (
+        <TurnstileWidget
+          key={widgetInstance}
+          siteKey={siteKey}
+          onToken={setToken}
+        />
+      )}
       <Button
         type="submit"
         startIcon={<LoginOutlined />}

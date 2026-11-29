@@ -145,6 +145,13 @@ export const es: Record<string, string> = {
   "This field should be a number.": "Este campo debe ser numérico.",
   "Invalid email format.": "El formato del correo no es válido.",
   "Invalid date format.": "El formato de la fecha no es válido.",
+  Retry: "Reintentar",
+  "Could not load security verification.":
+    "No se pudo cargar la verificación de seguridad.",
+  "Security verification failed.":
+    "La verificación de seguridad falló. Inténtalo de nuevo.",
+  "Security verification is unavailable.":
+    "La verificación de seguridad no está disponible.",
   "Invalid credentials": "Credenciales incorrectas",
   "Invalid authentication response":
     "La respuesta de autenticación no es válida",
