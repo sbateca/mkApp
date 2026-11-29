@@ -11,6 +11,7 @@ import {
 export type LoginRequest = {
   username: string;
   password: string;
+  turnstileToken?: string;
 };
 
 export type SessionResponse = {
@@ -40,12 +41,13 @@ const getCurrentSession = async (): Promise<SessionResponse> => {
 
 export const sessionApi = {
   login: async (loginRequest: LoginRequest): Promise<SessionResponse> => {
-    const {username, password} = loginRequest;
+    const {username, password, turnstileToken} = loginRequest;
 
     clearAuthTokens();
     const response = await apiClient.post<AuthTokens>(Routes.LOGIN, {
       username,
       password,
+      ...(turnstileToken && {turnstileToken}),
     });
 
     try {

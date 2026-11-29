@@ -98,7 +98,10 @@ apiClient.interceptors.response.use(
 
       const apiError = error.response?.data;
       const message =
-        apiError?.message ?? error.message ?? UNEXPECTED_SERVER_ERROR;
+        apiError?.message ??
+        (typeof apiError?.detail === "string" ? apiError.detail : undefined) ??
+        error.message ??
+        UNEXPECTED_SERVER_ERROR;
 
       throw new AppApiError(message, status, apiError?.code);
     }

@@ -1,5 +1,6 @@
 export type ApiErrorResponse = {
   message?: string;
+  detail?: string;
   code?: string;
   statusCode?: number;
 };

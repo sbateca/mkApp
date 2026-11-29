@@ -46,6 +46,20 @@ describe("sessionApi", () => {
     expect(getAuthTokens()).toEqual(tokens);
   });
 
+  it("forwards the Turnstile token to the login endpoint", async () => {
+    (apiClient.post as jest.Mock).mockResolvedValueOnce({data: tokens});
+    (apiClient.get as jest.Mock).mockResolvedValueOnce({data: user});
+    const credentials = {
+      username: "admin",
+      password: "password",
+      turnstileToken: "example-token",
+    };
+
+    await sessionApi.login(credentials);
+
+    expect(apiClient.post).toHaveBeenCalledWith("/auth/login", credentials);
+  });
+
   it("does not request the current user without a saved session", async () => {
     await expect(sessionApi.getCurrentSession()).rejects.toThrow(
       "No saved session",
