@@ -17,6 +17,8 @@ import {AnalysisMethodsPage} from "../../pages/AnalysisMethodsPage";
 import {CriteriasPage} from "../../pages/CriteriasPage";
 import {TestTypesPage} from "../../pages/TestTypesPage";
 
+import {VisitsPage} from "../../pages/VisitsPage";
+
 const modules = [
   [BaseRoutes.CLIENTS, ClientsPage],
   [BaseRoutes.SAMPLE_TYPES, SampleTypePage],
@@ -24,6 +26,7 @@ const modules = [
   [BaseRoutes.ANALYTES, AnalytesPage],
   [BaseRoutes.ANALYSIS_METHODS, AnalysisMethodsPage],
   [BaseRoutes.CRITERIAS, CriteriasPage],
+  [BaseRoutes.VISITS, VisitsPage],
   [BaseRoutes.SAMPLES, SamplesPage],
   [BaseRoutes.REPORTS, ReportsPage],
 ] as const;

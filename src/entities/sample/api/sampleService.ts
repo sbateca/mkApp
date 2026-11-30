@@ -61,3 +61,9 @@ export const deleteSampleService = async (
   );
   return axiosResponseToSamples(response)[0];
 };
+
+export const createSampleFromVisit = (
+  fields: Record<string, string>,
+  visitId: string,
+  clientId: string,
+) => apiClient.post(BaseRoutes.SAMPLES, {...fields, visitId, clientId});

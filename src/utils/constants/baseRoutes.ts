@@ -1,6 +1,7 @@
 export enum BaseRoutes {
   ANY = "*",
   HOME = "/",
+  VISITS = "/visits",
   SAMPLES = "/samples",
   REPORTS = "/reports",
   ATTACHED_REPORT = "/attachedReport",
