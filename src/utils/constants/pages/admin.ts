@@ -34,6 +34,11 @@ export const MENU_ITEMS = [
     icon: SharedMenuItemIcons.TEST_TYPES,
   },
   {
+    label: SharedMenuItems.VISITS,
+    actionPath: BaseRoutes.VISITS,
+    icon: SharedMenuItemIcons.VISITS,
+  },
+  {
     label: SharedMenuItems.SAMPLES,
     actionPath: BaseRoutes.SAMPLES,
     icon: SharedMenuItemIcons.SAMPLES,

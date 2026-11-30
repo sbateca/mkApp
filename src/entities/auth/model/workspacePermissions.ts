@@ -26,7 +26,15 @@ const roleAllows = (
   module: BaseRoutes,
   action: Action,
 ): boolean => {
-  switch (role.trim().toLowerCase()) {
+  const normalizedRole = role.trim().toLowerCase();
+  if (module === BaseRoutes.VISITS) {
+    return normalizedRole === "analyst"
+      ? action === "read"
+      : ["admin", "technical director", "receptionist"].includes(
+          normalizedRole,
+        ) && fullAccess.includes(action);
+  }
+  switch (normalizedRole) {
     case "admin":
       return true;
     case "technical director":

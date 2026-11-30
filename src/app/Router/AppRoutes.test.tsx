@@ -191,8 +191,13 @@ describe("AppRoutes", () => {
     const nav = within(
       screen.getByRole("navigation", {name: "Main navigation"}),
     );
-    expect(nav.getAllByRole("button")).toHaveLength(3);
-    for (const name of ["Clients", "Samples", "Sample types"]) {
+    expect(nav.getAllByRole("button")).toHaveLength(4);
+    for (const name of [
+      "Clients",
+      "Samples",
+      "Sample types",
+      "Collection visits",
+    ]) {
       expect(nav.getByRole("button", {name})).toBeInTheDocument();
     }
   });

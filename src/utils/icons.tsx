@@ -13,6 +13,7 @@ import {
   Rule,
   FactCheck,
   Inventory2,
+  Event,
   Assessment,
   Verified,
 } from "@mui/icons-material";
@@ -53,6 +54,8 @@ export const getMenuIcon = (icon?: SharedMenuItemIcons) => {
       return <Rule />;
     case SharedMenuItemIcons.TEST_TYPES:
       return <FactCheck />;
+    case SharedMenuItemIcons.VISITS:
+      return <Event />;
     case SharedMenuItemIcons.SAMPLES:
       return <Inventory2 />;
     case SharedMenuItemIcons.VERIFY_REPORTS:
