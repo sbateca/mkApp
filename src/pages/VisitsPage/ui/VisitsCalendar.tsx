@@ -1,3 +1,4 @@
+import {useInterfaceTranslation} from "../../../shared/i18n/useInterfaceTranslation";
 import {ChevronLeft, ChevronRight} from "@mui/icons-material";
 import {
   Box,
@@ -12,11 +13,8 @@ import {
   calendarDays,
   calendarMonth,
   dayKey,
-  dayLabel,
-  monthLabel,
   monthStart,
-  visitTime,
-  weekDays,
+  visitDateFormats,
 } from "../lib/calendar";
 import {VisitSummary} from "./VisitSummary";
 
@@ -35,6 +33,9 @@ export const VisitsCalendar = ({
   setMonth,
   selectVisit,
 }: Props) => {
+  const {t, language} = useInterfaceTranslation();
+  const {dayLabel, monthLabel, visitTime, weekday} = visitDateFormats[language];
+  const days = calendarDays(month);
   const visitsByDay = new Map<string, Visit[]>();
   for (const item of visits ?? []) {
     const key = dayKey(item.startsAt);
@@ -54,16 +55,18 @@ export const VisitsCalendar = ({
         >
           {monthLabel.format(month)}
         </Typography>
-        <Button onClick={() => setMonth(monthStart(today))}>Hoy</Button>
+        <Button onClick={() => setMonth(monthStart(today))}>
+          {t("Today")}
+        </Button>
         <Button
-          aria-label="Mes anterior"
+          aria-label={t("Previous month")}
           onClick={() => setMonth(calendarMonth(month, -1))}
           sx={{minWidth: 40}}
         >
           <ChevronLeft />
         </Button>
         <Button
-          aria-label="Mes siguiente"
+          aria-label={t("Next month")}
           onClick={() => setMonth(calendarMonth(month, 1))}
           sx={{minWidth: 40}}
         >
@@ -82,9 +85,9 @@ export const VisitsCalendar = ({
             bgcolor: "background.paper",
           }}
         >
-          {weekDays.map((label) => (
+          {days.slice(0, 7).map((date) => (
             <Typography
-              key={label}
+              key={date.getUTCDay()}
               variant="body2"
               align="center"
               sx={{
@@ -96,10 +99,10 @@ export const VisitsCalendar = ({
                 borderColor: "divider",
               }}
             >
-              {label}
+              {weekday.format(date)}
             </Typography>
           ))}
-          {calendarDays(month).map((date) => {
+          {days.map((date) => {
             const key = date.toISOString().slice(0, 10);
             const outsideMonth = date.getUTCMonth() !== month.getUTCMonth();
             return (
@@ -147,7 +150,9 @@ export const VisitsCalendar = ({
                           </Typography>
                           <VisitSummary visit={item} />
                           {item.cancelled && (
-                            <Typography variant="caption">Cancelada</Typography>
+                            <Typography variant="caption">
+                              {t("Cancelled")}
+                            </Typography>
                           )}
                         </Stack>
                       }

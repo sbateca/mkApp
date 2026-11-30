@@ -1,3 +1,4 @@
+import {useInterfaceTranslation} from "../../../shared/i18n/useInterfaceTranslation";
 import {
   Alert,
   Button,
@@ -19,10 +20,11 @@ import {VisitSummary} from "./VisitSummary";
 
 const syncLabel = (visit: Visit) =>
   visit.calendarSyncStatus === "synced"
-    ? "Google Calendar sincronizado"
-    : "Google Calendar pendiente";
+    ? "Synced with Google Calendar"
+    : "Google Calendar sync pending";
 
 export const VisitsPage = () => {
+  const {t} = useInterfaceTranslation();
   const {can} = useWorkspacePermissions();
   const {
     today,
@@ -46,23 +48,23 @@ export const VisitsPage = () => {
   return (
     <Stack spacing={2}>
       <Stack direction="row" justifyContent="space-between" alignItems="center">
-        <Typography variant="h5">Visitas de recolección</Typography>
+        <Typography variant="h5">{t("Collection visits")}</Typography>
         <Button
           variant="contained"
           disabled={!canCreate}
           onClick={() => void openDialog({kind: "visit"})}
         >
-          Programar visita
+          {t("Schedule visit")}
         </Button>
       </Stack>
-      {pageError && <Alert severity="error">{pageError}</Alert>}
+      {pageError && <Alert severity="error">{t(pageError)}</Alert>}
       {notice && (
         <Alert severity="success" onClose={dismissNotice}>
-          {notice}
+          {t(notice)}
         </Alert>
       )}
       {visits?.length === 0 && (
-        <Typography>No hay visitas programadas.</Typography>
+        <Typography>{t("No visits scheduled.")}</Typography>
       )}
       <VisitsCalendar
         visits={visits}
@@ -87,8 +89,8 @@ export const VisitsPage = () => {
               <Stack spacing={2}>
                 <VisitSummary visit={selectedVisit} />
                 <Stack direction="row" gap={1} flexWrap="wrap">
-                  {selectedVisit.cancelled && <Chip label="Cancelada" />}
-                  <Chip label={syncLabel(selectedVisit)} />
+                  {selectedVisit.cancelled && <Chip label={t("Cancelled")} />}
+                  <Chip label={t(syncLabel(selectedVisit))} />
                 </Stack>
               </Stack>
             </DialogContent>
@@ -101,7 +103,7 @@ export const VisitsPage = () => {
                   void openDialog({kind: "sample", visit: selectedVisit})
                 }
               >
-                Registrar muestra
+                {t("Register sample")}
               </Button>
               <Button
                 disabled={
@@ -111,7 +113,7 @@ export const VisitsPage = () => {
                   void openDialog({kind: "visit", visit: selectedVisit})
                 }
               >
-                Reprogramar
+                {t("Reschedule")}
               </Button>
               <Button
                 color="error"
@@ -122,9 +124,9 @@ export const VisitsPage = () => {
                   void openDialog({kind: "cancel", visit: selectedVisit})
                 }
               >
-                Cancelar visita
+                {t("Cancel visit")}
               </Button>
-              <Button onClick={() => selectVisit()}>Cerrar</Button>
+              <Button onClick={() => selectVisit()}>{t("Close")}</Button>
             </DialogActions>
           </>
         )}

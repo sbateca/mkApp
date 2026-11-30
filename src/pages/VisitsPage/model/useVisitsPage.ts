@@ -19,7 +19,7 @@ export type DialogMode =
   | {kind: "sample" | "cancel"; visit: Visit};
 
 const errorMessage = (error: unknown) =>
-  error instanceof Error ? error.message : "No se pudo completar la operación.";
+  error instanceof Error ? error.message : "Could not complete the operation.";
 
 export const useVisitsPage = () => {
   const [query, setQuery] = useSearchParams();
@@ -115,7 +115,7 @@ export const useVisitsPage = () => {
           dialog.visit.id,
           dialog.visit.clientId,
         );
-        setNotice("Muestra registrada y vinculada a la visita.");
+        setNotice("Sample registered and linked to the visit.");
       } else {
         let updated: Visit;
         if (dialog.kind === "cancel") {
@@ -138,7 +138,7 @@ export const useVisitsPage = () => {
         );
         setMonth(monthStart(dayKey(updated.startsAt)));
         setNotice(
-          dialog.kind === "cancel" ? "Visita cancelada." : "Visita guardada.",
+          dialog.kind === "cancel" ? "Visit cancelled." : "Visit saved.",
         );
       }
       setDialog(undefined);

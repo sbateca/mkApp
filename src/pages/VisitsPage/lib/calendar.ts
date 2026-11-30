@@ -4,28 +4,39 @@ const localDateTime = new Intl.DateTimeFormat("sv-SE", {
   timeStyle: "short",
   timeZone: zone,
 });
-export const displayDateTime = new Intl.DateTimeFormat("es-CO", {
-  dateStyle: "medium",
-  timeStyle: "short",
-  timeZone: zone,
-});
 export const inputDateTime = (value: string) =>
   localDateTime.format(new Date(value)).replace(" ", "T");
-export const weekDays = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"];
-export const monthLabel = new Intl.DateTimeFormat("es-CO", {
-  month: "long",
-  year: "numeric",
-  timeZone: "UTC",
+const createVisitDateFormats = (locale: string) => ({
+  displayDateTime: new Intl.DateTimeFormat(locale, {
+    dateStyle: "medium",
+    timeStyle: "short",
+    timeZone: zone,
+  }),
+  monthLabel: new Intl.DateTimeFormat(locale, {
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  }),
+  dayLabel: new Intl.DateTimeFormat(locale, {
+    dateStyle: "full",
+    timeZone: "UTC",
+  }),
+  weekday: new Intl.DateTimeFormat(locale, {
+    weekday: "short",
+    timeZone: "UTC",
+  }),
+  visitTime: new Intl.DateTimeFormat(locale, {
+    hour: "2-digit",
+    minute: "2-digit",
+    timeZone: zone,
+  }),
 });
-export const dayLabel = new Intl.DateTimeFormat("es-CO", {
-  dateStyle: "full",
-  timeZone: "UTC",
-});
-export const visitTime = new Intl.DateTimeFormat("es-CO", {
-  hour: "2-digit",
-  minute: "2-digit",
-  timeZone: zone,
-});
+
+export const visitDateFormats = {
+  es: createVisitDateFormats("es-CO"),
+  en: createVisitDateFormats("en-US"),
+};
+
 export const dayKey = (value: string) => inputDateTime(value).slice(0, 10);
 export const monthStart = (day: string) =>
   new Date(`${day.slice(0, 7)}-01T00:00:00Z`);
