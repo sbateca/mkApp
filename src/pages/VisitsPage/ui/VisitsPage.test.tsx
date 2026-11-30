@@ -1,6 +1,8 @@
 import {fireEvent, render, screen, within} from "@testing-library/react";
+import {I18nextProvider} from "react-i18next";
 import {MemoryRouter} from "react-router-dom";
 import {apiClient} from "../../../shared/api/apliClient";
+import {createTranslations} from "../../../shared/i18n/language";
 import {VisitsPage} from "./VisitsPage";
 
 jest.mock("../../../shared/api/apliClient", () => ({
@@ -31,33 +33,58 @@ beforeEach(() => {
   );
 });
 
-it("opens the linked visit in its Bogotá month and shows a preview and actions", async () => {
-  render(
-    <MemoryRouter initialEntries={["/visits?visit=visit-1"]}>
-      <VisitsPage />
-    </MemoryRouter>,
-  );
+it.each([
+  {
+    language: "es",
+    sync: "Google Calendar sincronizado",
+    register: "Registrar muestra",
+    close: "Cerrar",
+    month: "abril de 2030",
+    cancel: "Cancelar visita",
+    confirm:
+      "Se cancelará la visita de Cliente de prueba y se retirará del calendario compartido.",
+  },
+  {
+    language: "en",
+    sync: "Synced with Google Calendar",
+    register: "Register sample",
+    close: "Close",
+    month: "April 2030",
+    cancel: "Cancel visit",
+    confirm:
+      "The visit for Cliente de prueba will be cancelled and removed from the shared calendar.",
+  },
+] as const)(
+  "shows the linked visit in its Bogotá month in $language",
+  async ({language, sync, register, close, month, cancel, confirm}) => {
+    render(
+      <I18nextProvider i18n={createTranslations(language)}>
+        <MemoryRouter initialEntries={["/visits?visit=visit-1"]}>
+          <VisitsPage />
+        </MemoryRouter>
+      </I18nextProvider>,
+    );
 
-  const details = await screen.findByRole("dialog", {name: visit.clientName});
-  expect(
-    within(details).getByText("Google Calendar sincronizado"),
-  ).toBeInTheDocument();
-  expect(
-    within(details).getByRole("button", {name: "Registrar muestra"}),
-  ).toBeEnabled();
-  fireEvent.click(within(details).getByRole("button", {name: "Cerrar"}));
+    const details = await screen.findByRole("dialog", {name: visit.clientName});
+    expect(within(details).getByText(sync)).toBeInTheDocument();
+    expect(within(details).getByRole("button", {name: register})).toBeEnabled();
+    fireEvent.click(within(details).getByRole("button", {name: close}));
 
-  expect(
-    await screen.findByRole("heading", {name: "abril de 2030"}),
-  ).toBeInTheDocument();
-  const card = await screen.findByRole("button", {name: /Cliente de prueba/});
-  fireEvent.mouseOver(card);
-  expect(await screen.findByRole("tooltip")).toHaveTextContent(
-    "Laboratorio norte",
-  );
+    expect(
+      await screen.findByRole("heading", {name: month}),
+    ).toBeInTheDocument();
+    const card = await screen.findByRole("button", {name: /Cliente de prueba/});
+    fireEvent.mouseOver(card);
+    expect(await screen.findByRole("tooltip")).toHaveTextContent(
+      "Laboratorio norte",
+    );
 
-  fireEvent.click(card);
-  expect(
-    await screen.findByRole("dialog", {name: visit.clientName}),
-  ).toBeInTheDocument();
-});
+    fireEvent.click(card);
+    expect(
+      await screen.findByRole("dialog", {name: visit.clientName}),
+    ).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", {name: cancel}));
+    expect(await screen.findByText(confirm)).toBeInTheDocument();
+  },
+);

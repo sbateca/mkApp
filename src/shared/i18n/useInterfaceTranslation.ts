@@ -11,7 +11,11 @@ export const useInterfaceTranslation = () => {
   });
 
   return {
-    t: useCallback((message?: string) => (message ? t(message) : ""), [t]),
+    t: useCallback(
+      (message?: string, values?: Record<string, string>) =>
+        message ? t(message, {replace: values}) : "",
+      [t],
+    ),
     language: i18n.language === "es" ? "es" : "en",
     changeLanguage: (language: Language) => i18n.changeLanguage(language),
   } as const;

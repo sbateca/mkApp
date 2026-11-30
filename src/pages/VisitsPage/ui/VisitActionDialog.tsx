@@ -1,3 +1,4 @@
+import {useInterfaceTranslation} from "../../../shared/i18n/useInterfaceTranslation";
 import {
   Alert,
   Button,
@@ -31,6 +32,7 @@ export const VisitActionDialog = ({
   closeDialog,
   save,
 }: Props) => {
+  const {t} = useInterfaceTranslation();
   const visit = dialog?.visit;
   return (
     <Dialog
@@ -47,17 +49,19 @@ export const VisitActionDialog = ({
           }}
         >
           <DialogTitle>
-            {dialog.kind === "sample"
-              ? "Registrar muestra"
-              : dialog.kind === "cancel"
-                ? "Cancelar visita"
-                : visit
-                  ? "Reprogramar visita"
-                  : "Programar visita"}
+            {t(
+              dialog.kind === "sample"
+                ? "Register sample"
+                : dialog.kind === "cancel"
+                  ? "Cancel visit"
+                  : visit
+                    ? "Reschedule visit"
+                    : "Schedule visit",
+            )}
           </DialogTitle>
           <DialogContent>
             <Stack spacing={2} sx={{pt: 1}}>
-              {dialogError && <Alert severity="error">{dialogError}</Alert>}
+              {dialogError && <Alert severity="error">{t(dialogError)}</Alert>}
               {dialog.kind === "visit" &&
                 options.clients &&
                 options.collectors && (
@@ -66,7 +70,7 @@ export const VisitActionDialog = ({
                       select
                       required
                       name="clientId"
-                      label="Cliente"
+                      label={t("Client")}
                       defaultValue={visit?.clientId ?? ""}
                     >
                       {options.clients.map(({id, name}) => (
@@ -79,7 +83,7 @@ export const VisitActionDialog = ({
                       select
                       required
                       name="collectorId"
-                      label="Recolector"
+                      label={t("Collector")}
                       defaultValue={visit?.collectorId ?? ""}
                     >
                       {options.collectors.map(({id, name}) => (
@@ -91,14 +95,14 @@ export const VisitActionDialog = ({
                     <TextField
                       required
                       name="location"
-                      label="Lugar de recolección"
+                      label={t("Collection location")}
                       defaultValue={visit?.location}
                       inputProps={{maxLength: 250}}
                     />
                     <TextField
                       required
                       name="startsAt"
-                      label="Inicio (hora de Colombia)"
+                      label={t("Start (Colombia time)")}
                       type="datetime-local"
                       defaultValue={visit && inputDateTime(visit.startsAt)}
                       InputLabelProps={{shrink: true}}
@@ -106,7 +110,7 @@ export const VisitActionDialog = ({
                     <TextField
                       required
                       name="endsAt"
-                      label="Fin (hora de Colombia)"
+                      label={t("End (Colombia time)")}
                       type="datetime-local"
                       defaultValue={visit && inputDateTime(visit.endsAt)}
                       InputLabelProps={{shrink: true}}
@@ -115,18 +119,20 @@ export const VisitActionDialog = ({
                 )}
               {dialog.kind === "sample" && options.sampleTypes && (
                 <>
-                  <Typography>Cliente: {dialog.visit.clientName}</Typography>
+                  <Typography>
+                    {t("Client")}: {dialog.visit.clientName}
+                  </Typography>
                   <TextField
                     required
                     name="sampleCode"
-                    label="Código de la muestra"
+                    label={t("Sample code")}
                     inputProps={{maxLength: 50}}
                   />
                   <TextField
                     select
                     required
                     name="sampleTypeId"
-                    label="Tipo de muestra"
+                    label={t("Sample type")}
                     defaultValue=""
                   >
                     {options.sampleTypes.map(({id, name}) => (
@@ -138,7 +144,7 @@ export const VisitActionDialog = ({
                   <TextField
                     required
                     name="getSampleDate"
-                    label="Fecha de recolección"
+                    label={t("Collection date")}
                     type="date"
                     defaultValue={inputDateTime(dialog.visit.startsAt).slice(
                       0,
@@ -149,28 +155,28 @@ export const VisitActionDialog = ({
                   <TextField
                     required
                     name="receptionDate"
-                    label="Fecha de recepción"
+                    label={t("Reception date")}
                     type="date"
                     InputLabelProps={{shrink: true}}
                   />
                   <TextField
                     required
                     name="analysisDate"
-                    label="Fecha de análisis"
+                    label={t("Analysis date")}
                     type="date"
                     InputLabelProps={{shrink: true}}
                   />
                   <TextField
                     required
                     name="sampleLocation"
-                    label="Lugar de recolección"
+                    label={t("Collection location")}
                     defaultValue={dialog.visit.location}
                     inputProps={{maxLength: 250}}
                   />
                   <TextField
                     required
                     name="responsable"
-                    label="Responsable"
+                    label={t("Responsible person")}
                     defaultValue={dialog.visit.collectorName}
                     inputProps={{maxLength: 150}}
                   />
@@ -178,15 +184,17 @@ export const VisitActionDialog = ({
               )}
               {dialog.kind === "cancel" && (
                 <Typography>
-                  Se cancelará la visita de {dialog.visit.clientName} y se
-                  retirará del calendario compartido.
+                  {t(
+                    "The visit for {{clientName}} will be cancelled and removed from the shared calendar.",
+                    {clientName: dialog.visit.clientName},
+                  )}
                 </Typography>
               )}
             </Stack>
           </DialogContent>
           <DialogActions>
             <Button disabled={busy} onClick={closeDialog}>
-              Cerrar
+              {t("Close")}
             </Button>
             <Button
               variant="contained"
@@ -200,7 +208,7 @@ export const VisitActionDialog = ({
                 )
               }
             >
-              {dialog.kind === "cancel" ? "Confirmar cancelación" : "Guardar"}
+              {t(dialog.kind === "cancel" ? "Confirm cancellation" : "Save")}
             </Button>
           </DialogActions>
         </form>
