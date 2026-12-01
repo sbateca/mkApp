@@ -1,13 +1,6 @@
 import {setWorkspaceTestRole} from "../../../shared/test/setWorkspaceTestRole";
 import {mockData, renderSampleDetail} from "./SampleDetail.test.page";
 
-jest.mock("../../../Config/envManager", () => ({
-  __esModule: true,
-  default: {
-    BACKEND_URL: "http://mockurl.com/api",
-  },
-}));
-
 describe("SampleDetail", () => {
   beforeEach(() => {
     setWorkspaceTestRole("Admin");

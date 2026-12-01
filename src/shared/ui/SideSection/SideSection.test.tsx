@@ -1,13 +1,6 @@
 import {render, screen} from "@testing-library/react";
 import {SideSection} from "./SideSection";
 
-jest.mock("../../../Config/envManager", () => ({
-  __esModule: true,
-  default: {
-    BACKEND_URL: "http://mockurl.com/api",
-  },
-}));
-
 describe("SideSection", () => {
   beforeEach(() => {
     jest.clearAllMocks();

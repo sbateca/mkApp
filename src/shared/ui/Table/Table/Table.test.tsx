@@ -29,13 +29,6 @@ const paginatedRows: TableRowProps[] = Array.from({length: 6}, (_, index) => ({
   ],
 }));
 
-jest.mock("../../../../Config/envManager", () => ({
-  __esModule: true,
-  default: {
-    BACKEND_URL: "http://mockurl.com/api",
-  },
-}));
-
 const ControlledTable = ({
   rows,
   renderActions,
