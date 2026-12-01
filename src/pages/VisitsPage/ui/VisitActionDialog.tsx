@@ -11,7 +11,7 @@ import {
   TextField,
   Typography,
 } from "@mui/material";
-import {Option} from "../../../entities/visit";
+import {isVisitExpired, Option} from "../../../entities/visit";
 import {inputDateTime} from "../lib/calendar";
 import type {DialogMode} from "../model/useVisitsPage";
 
@@ -34,6 +34,8 @@ export const VisitActionDialog = ({
 }: Props) => {
   const {t} = useInterfaceTranslation();
   const visit = dialog?.visit;
+  const sampleRegistrationExpired =
+    dialog?.kind === "sample" && isVisitExpired(dialog.visit);
   return (
     <Dialog
       open={Boolean(dialog)}
@@ -61,7 +63,13 @@ export const VisitActionDialog = ({
           </DialogTitle>
           <DialogContent>
             <Stack spacing={2} sx={{pt: 1}}>
-              {dialogError && <Alert severity="error">{t(dialogError)}</Alert>}
+              {sampleRegistrationExpired ? (
+                <Alert severity="error">
+                  {t("Samples cannot be registered after the visit ends.")}
+                </Alert>
+              ) : (
+                dialogError && <Alert severity="error">{t(dialogError)}</Alert>
+              )}
               {dialog.kind === "visit" &&
                 options.clients &&
                 options.collectors && (
@@ -201,6 +209,7 @@ export const VisitActionDialog = ({
               type="submit"
               disabled={
                 busy ||
+                sampleRegistrationExpired ||
                 !(
                   dialog.kind === "cancel" ||
                   options.clients ||
