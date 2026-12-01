@@ -1,6 +1,7 @@
 import {useInterfaceTranslation} from "../../../shared/i18n/useInterfaceTranslation";
 import {
   Alert,
+  Box,
   Button,
   Chip,
   Dialog,
@@ -11,7 +12,7 @@ import {
   Typography,
 } from "@mui/material";
 import {useWorkspacePermissions} from "../../../entities/auth/model/workspacePermissions";
-import {Visit} from "../../../entities/visit";
+import {isVisitExpired, Visit} from "../../../entities/visit";
 import {BaseRoutes} from "../../../utils/constants/baseRoutes";
 import {useVisitsPage} from "../model/useVisitsPage";
 import {VisitActionDialog} from "./VisitActionDialog";
@@ -20,8 +21,8 @@ import {VisitSummary} from "./VisitSummary";
 
 const syncLabel = (visit: Visit) =>
   visit.calendarSyncStatus === "synced"
-    ? "Synced with Google Calendar"
-    : "Google Calendar sync pending";
+    ? "Google Calendar - Synced"
+    : "Google Calendar - Sync pending";
 
 export const VisitsPage = () => {
   const {t} = useInterfaceTranslation();
@@ -82,22 +83,46 @@ export const VisitsPage = () => {
       >
         {selectedVisit && (
           <>
-            <DialogTitle id="visit-details-title">
-              {selectedVisit.clientName}
-            </DialogTitle>
+            <Box
+              sx={{
+                display: "flex",
+                alignItems: "flex-start",
+                flexWrap: "wrap",
+                gap: 1,
+                px: 3,
+                py: 2,
+              }}
+            >
+              <DialogTitle
+                id="visit-details-title"
+                sx={{p: 0, minWidth: 0, overflowWrap: "anywhere"}}
+              >
+                {selectedVisit.clientName}
+              </DialogTitle>
+              <Chip
+                label={t(syncLabel(selectedVisit))}
+                color={
+                  selectedVisit.calendarSyncStatus === "synced"
+                    ? "success"
+                    : "default"
+                }
+                sx={{ml: "auto", maxWidth: "100%"}}
+              />
+            </Box>
             <DialogContent>
               <Stack spacing={2}>
                 <VisitSummary visit={selectedVisit} />
-                <Stack direction="row" gap={1} flexWrap="wrap">
-                  {selectedVisit.cancelled && <Chip label={t("Cancelled")} />}
-                  <Chip label={t(syncLabel(selectedVisit))} />
-                </Stack>
+                {selectedVisit.cancelled && (
+                  <Chip label={t("Cancelled")} sx={{alignSelf: "flex-start"}} />
+                )}
               </Stack>
             </DialogContent>
             <DialogActions sx={{flexWrap: "wrap"}}>
               <Button
                 disabled={
-                  selectedVisit.cancelled || !can(BaseRoutes.SAMPLES, "create")
+                  selectedVisit.cancelled ||
+                  isVisitExpired(selectedVisit) ||
+                  !can(BaseRoutes.SAMPLES, "create")
                 }
                 onClick={() =>
                   void openDialog({kind: "sample", visit: selectedVisit})

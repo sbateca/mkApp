@@ -36,7 +36,7 @@ beforeEach(() => {
 it.each([
   {
     language: "es",
-    sync: "Google Calendar sincronizado",
+    sync: "Google Calendar - sincronizado",
     register: "Registrar muestra",
     close: "Cerrar",
     month: "abril de 2030",
@@ -46,7 +46,7 @@ it.each([
   },
   {
     language: "en",
-    sync: "Synced with Google Calendar",
+    sync: "Google Calendar - Synced",
     register: "Register sample",
     close: "Close",
     month: "April 2030",
@@ -88,3 +88,32 @@ it.each([
     expect(await screen.findByText(confirm)).toBeInTheDocument();
   },
 );
+
+it("blocks sample registration for an expired visit", async () => {
+  (apiClient.get as jest.Mock).mockImplementation((path: string) =>
+    Promise.resolve({
+      data: path.endsWith("/actions")
+        ? {create: {allowed: true}}
+        : [
+            {
+              ...visit,
+              startsAt: "2025-05-01T02:00:00Z",
+              endsAt: "2025-05-01T03:00:00Z",
+            },
+          ],
+    }),
+  );
+
+  render(
+    <I18nextProvider i18n={createTranslations("es")}>
+      <MemoryRouter initialEntries={["/visits?visit=visit-1"]}>
+        <VisitsPage />
+      </MemoryRouter>
+    </I18nextProvider>,
+  );
+
+  const details = await screen.findByRole("dialog", {name: visit.clientName});
+  expect(
+    within(details).getByRole("button", {name: "Registrar muestra"}),
+  ).toBeDisabled();
+});

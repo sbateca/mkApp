@@ -8,7 +8,7 @@ import {
   Tooltip,
   Typography,
 } from "@mui/material";
-import {Visit} from "../../../entities/visit";
+import {isVisitExpired, Visit} from "../../../entities/visit";
 import {
   calendarDays,
   calendarMonth,
@@ -36,6 +36,7 @@ export const VisitsCalendar = ({
   const {t, language} = useInterfaceTranslation();
   const {dayLabel, monthLabel, visitTime, weekday} = visitDateFormats[language];
   const days = calendarDays(month);
+  const now = Date.now();
   const visitsByDay = new Map<string, Visit[]>();
   for (const item of visits ?? []) {
     const key = dayKey(item.startsAt);
@@ -137,63 +138,70 @@ export const VisitsCalendar = ({
                   {date.getUTCDate()}
                 </Typography>
                 <Stack spacing={0.5} sx={{maxHeight: 108, overflowY: "auto"}}>
-                  {visitsByDay.get(key)?.map((item) => (
-                    <Tooltip
-                      key={item.id}
-                      describeChild
-                      arrow
-                      placement="top"
-                      title={
-                        <Stack spacing={0.5}>
-                          <Typography variant="subtitle2">
+                  {visitsByDay.get(key)?.map((item) => {
+                    const ended = isVisitExpired(item, now);
+                    return (
+                      <Tooltip
+                        key={item.id}
+                        describeChild
+                        arrow
+                        placement="top"
+                        title={
+                          <Stack spacing={0.5}>
+                            <Typography variant="subtitle2">
+                              {item.clientName}
+                            </Typography>
+                            <VisitSummary visit={item} />
+                            {item.cancelled && (
+                              <Typography variant="caption">
+                                {t("Cancelled")}
+                              </Typography>
+                            )}
+                          </Stack>
+                        }
+                      >
+                        <ButtonBase
+                          onClick={() => selectVisit(item.id)}
+                          sx={{
+                            display: "block",
+                            flexShrink: 0,
+                            width: "100%",
+                            minWidth: 0,
+                            textAlign: "left",
+                            px: 0.75,
+                            py: 0.5,
+                            borderRadius: 1,
+                            bgcolor: item.cancelled
+                              ? "action.hover"
+                              : ended
+                                ? "grey.300"
+                                : "primary.main",
+                            color: item.cancelled
+                              ? "text.secondary"
+                              : ended
+                                ? "text.primary"
+                                : "primary.contrastText",
+                            "&:hover": {opacity: 0.85},
+                            "&.Mui-focusVisible": {
+                              outline: "2px solid",
+                              outlineColor: "text.primary",
+                              outlineOffset: -2,
+                            },
+                          }}
+                        >
+                          <Typography
+                            noWrap
+                            variant="caption"
+                            component="div"
+                            sx={{fontWeight: 600}}
+                          >
+                            {visitTime.format(new Date(item.startsAt))} ·{" "}
                             {item.clientName}
                           </Typography>
-                          <VisitSummary visit={item} />
-                          {item.cancelled && (
-                            <Typography variant="caption">
-                              {t("Cancelled")}
-                            </Typography>
-                          )}
-                        </Stack>
-                      }
-                    >
-                      <ButtonBase
-                        onClick={() => selectVisit(item.id)}
-                        sx={{
-                          display: "block",
-                          flexShrink: 0,
-                          width: "100%",
-                          minWidth: 0,
-                          textAlign: "left",
-                          px: 0.75,
-                          py: 0.5,
-                          borderRadius: 1,
-                          bgcolor: item.cancelled
-                            ? "action.hover"
-                            : "primary.main",
-                          color: item.cancelled
-                            ? "text.secondary"
-                            : "primary.contrastText",
-                          "&:hover": {opacity: 0.85},
-                          "&.Mui-focusVisible": {
-                            outline: "2px solid",
-                            outlineColor: "text.primary",
-                            outlineOffset: -2,
-                          },
-                        }}
-                      >
-                        <Typography
-                          noWrap
-                          variant="caption"
-                          component="div"
-                          sx={{fontWeight: 600}}
-                        >
-                          {visitTime.format(new Date(item.startsAt))} ·{" "}
-                          {item.clientName}
-                        </Typography>
-                      </ButtonBase>
-                    </Tooltip>
-                  ))}
+                        </ButtonBase>
+                      </Tooltip>
+                    );
+                  })}
                 </Stack>
               </Box>
             );

@@ -29,9 +29,11 @@ export const es: Record<string, string> = {
   "Schedule visit": "Programar visita",
   "No visits scheduled.": "No hay visitas programadas.",
   Cancelled: "Cancelada",
-  "Synced with Google Calendar": "Google Calendar sincronizado",
-  "Google Calendar sync pending": "Google Calendar pendiente",
+  "Google Calendar - Synced": "Google Calendar - sincronizado",
+  "Google Calendar - Sync pending": "Google Calendar - pendiente",
   "Register sample": "Registrar muestra",
+  "Samples cannot be registered after the visit ends.":
+    "No se pueden registrar muestras después de que termine la visita.",
   Reschedule: "Reprogramar",
   "Reschedule visit": "Reprogramar visita",
   "Cancel visit": "Cancelar visita",
