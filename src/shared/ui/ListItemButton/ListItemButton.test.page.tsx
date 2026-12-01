@@ -9,13 +9,6 @@ export const mockData = {
   toggleMenu: jest.fn(),
 };
 
-jest.mock("../../../Config/envManager", () => ({
-  __esModule: true,
-  default: {
-    BACKEND_URL: "http://mockurl.com/api",
-  },
-}));
-
 export const setupMocks = () => {
   jest.mock("../../../utils/hooks", () => ({
     useMenu: {

@@ -10,7 +10,7 @@ These instructions will allow you to obtain a copy of the project and then run i
 
 What things you need to install the software and how to install them.
 
-- Node.js version 20.11.0. You can download it from [Node.js official](https://nodejs.org/).
+- Node.js 24, the version used in CI. You can download it from [Node.js](https://nodejs.org/).
 - npm (comes with Node.js).
 - GNU Make. You can donwload it from [GNU Make Official](https://www.gnu.org/software/make/)
 - json-server. To run the mock server we need to install this library. You can see more details here: https://www.npmjs.com/package/json-server
@@ -157,6 +157,18 @@ src/
 
 
 - **Naming**: The name of functions that handle events must be prefixed with handle. For example, handleOnClick.
+
+## Continuous integration
+
+GitHub Actions builds the app and runs Jest with coverage on pushes to `main`
+and on pull requests. To generate the same report locally, run
+`npm run test:coverage`. Jest writes the LCOV report to `coverage/lcov.info`.
+
+Enable `sbateca/mkApp` in Codecov and add its upload token as the
+`CODECOV_TOKEN` repository secret under **Settings → Secrets and variables →
+Actions** in GitHub. Pushes to `main` and pull requests from the same repository
+publish coverage. Fork and Dependabot pull requests still build and run the
+tests. [Codecov token setup](https://docs.codecov.com/docs/codecov-tokens)
 
 ## Built with 🛠️
 

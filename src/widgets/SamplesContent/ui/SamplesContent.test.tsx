@@ -119,13 +119,6 @@ const mockSnackBarStoreState = {
   closeSnackBar: jest.fn(),
 };
 
-jest.mock("../../../Config/envManager", () => ({
-  __esModule: true,
-  default: {
-    BACKEND_URL: "http://mockurl.com/api",
-  },
-}));
-
 jest.mock("../../../entities/sample/model/store", () => ({
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   useSampleStore: (selector: any) => selector(mockSamplesStoreState),

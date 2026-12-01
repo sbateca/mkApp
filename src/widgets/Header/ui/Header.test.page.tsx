@@ -30,7 +30,7 @@ const mockMenuStoreStatus: MenuStore = {
 };
 
 export const setupMocks = () => {
-  jest.mock("../../../features/UserMenu/ui", () => ({
+  jest.mock("../../../features/usermenu", () => ({
     UserMenu: () => <div data-testid="userMenu" />,
   }));
   jest.mock("../../../entities/user", () => ({

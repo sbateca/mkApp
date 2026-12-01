@@ -8,6 +8,7 @@
     "build": "tsc && vite build",
     "preview": "vite preview",
     "test": "jest",
+    "test:coverage": "jest --ci --runInBand --coverage",
     "test:watch": "jest --watch",
     "test:watchAll": "jest --watchAll",
     "lint": "gts lint",
